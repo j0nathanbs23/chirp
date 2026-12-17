@@ -1,0 +1,21 @@
+# Dependencies
+/node_modules/
+
+# Build output
+/dist/
+/freebuff-sites-build/
+/android/build/
+/android/app/build/
+/android/.gradle/
+*.log
+
+# Local export, built APKs and screenshots, preview images, sample photos.
+# These are not published in the repository.
+/artifacts/
+/*.png
+/public/media/
+
+# Signing keys and their passwords: never publish these.
+# scripts/build-apk.sh makes a new key when one is missing.
+/android/*.keystore
+/android/*.keystore.pass
