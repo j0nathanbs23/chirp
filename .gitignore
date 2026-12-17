@@ -9,11 +9,9 @@
 /android/.gradle/
 *.log
 
-# Local export, built APKs and screenshots, preview images, sample photos.
-# These are not published in the repository.
-/artifacts/
-/*.png
-/public/media/
+# Built APKs and the local export zip. Screenshots and sample photos are tracked.
+/artifacts/*.apk
+/artifacts/chirp-standalone.zip
 
 # Signing keys and their passwords: never publish these.
 # scripts/build-apk.sh makes a new key when one is missing.

@@ -6,6 +6,8 @@ Chirp is a React app that also ships as one installable Android 13 app (an APK o
 about 394 kB). On the phone it opens `x.com` and `twitter.com` links and shows the
 post, its thread, its replies and its media.
 
+![Chirp timeline](ui-preview.png)
+
 ## What it does
 
 - **For you** tab: bundled sample posts. It works with no account and no network.
@@ -21,6 +23,10 @@ post, its thread, its replies and its media.
 - **Settings**: the following list, the mirror address, and the state of X link
   handling on the phone.
 - **Read-only by design**: there are no likes, replies, posting or notifications.
+
+| Profile | Settings |
+| --- | --- |
+| ![Profile](profile-preview.png) | ![Settings](settings-preview.png) |
 
 ## Run it in a browser
 
@@ -43,8 +49,7 @@ node scripts/inline-web.mjs      # inlines CSS and JS into dist/index.html
 
 ## Build the Android app
 
-This repository copy holds text files only. Built APKs, screenshots and sample
-photos are not included, so build the APK yourself:
+Built APKs are not in this repository, so build the APK yourself:
 
 ```bash
 scripts/setup-toolchain.sh           # JDK 17, Android SDK 33, build-tools 34; no sudo
@@ -145,11 +150,12 @@ src/          React UI, the only renderer for sample and live posts
   lib/        link parsing, text entities, number and date formatting, viewer event
 android/      Android shell: WebView activity, mirror client, disk cache, manifest
 scripts/      APK build, toolchain setup, HTML inliner
+public/media/ sample photos for the bundled posts
+artifacts/    media screenshots; built APKs land here too (not committed)
 ```
 
-The sample photos for the bundled posts (`public/media/*.jpg`) are not in this
-copy, so the bundled posts show no photos until you add them. Build output and
-APKs go to `artifacts/`, which git ignores.
+`public/media/` holds the two sample photos that the bundled posts show in the
+*For you* tab.
 
 ## Sample and live posts use one renderer
 
@@ -164,6 +170,10 @@ stretches to the tallest picture in its row, and a blurred copy of the same pict
 fills the height that is left. Photos fade into that fill at the bottom edge.
 Videos show a poster and a play circle; a tap opens the viewer, where they play
 with controls.
+
+| Grid | Viewer |
+| --- | --- |
+| ![Grid](artifacts/media-grid.png) | ![Viewer](artifacts/media-viewer.png) |
 
 ## JS bridge (`window.ChirpAndroid`)
 
